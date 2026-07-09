@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synkentros | Is AI Really Needed?</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f1f3f4;
+            --text-color: #000000;
+            --accent-glow: rgba(212, 255, 126, 0.6);
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --positive-color: #1e7e34;
+            --negative-color: #bd2130;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section based on Image Theme */
+        header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+            padding-top: 10vh;
+            background: radial-gradient(circle at top, var(--accent-glow) 0%, var(--bg-color) 70%);
+        }
+
+        .brand {
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 400;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            max-width: 800px;
+            margin-bottom: 40px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        /* Main Layout */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .intro-text {
+            font-size: 1.25rem;
+            font-weight: 300;
+            margin-bottom: 60px;
+            text-align: center;
+            color: #333;
+        }
+
+        /* Interactive Navigation Grid */
+        .dashboard-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .nav-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px 20px;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-card:hover, .nav-card.active {
+            border-color: var(--text-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            background: #fafafa;
+        }
+
+        .nav-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Content Display Window */
+        .content-display {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 4px;
+            min-height: 400px;
+            margin-bottom: 60px;
+        }
+
+        .section-panel {
+            display: none;
+        }
+
+        .section-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin: 20px 0 10px 0;
+        }
+
+        ul {
+            list-style-type: none;
+            margin-bottom: 20px;
+        }
+
+        li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: #666;
+        }
+
+        /* Interactive Metric Toggle */
+        .toggle-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            gap: 15px;
+        }
+
+        .toggle-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active {
+            background: var(--text-color);
+            color: #fff;
+            border-color: var(--text-color);
+        }
+
+        .metric-view {
+            display: none;
+        }
+
+        .metric-view.active {
+            display: block;
+        }
+
+        /* Data Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            font-weight: 600;
+            background-color: #fafafa;
+        }
+
+        blockquote {
+            border-left: 3px solid var(--text-color);
+            padding-left: 20px;
+            margin: 30px 0;
+            font-style: italic;
+            color: #444;
+        }
+
+        /* Verdict Component */
+        .verdict-box {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 4px;
+            margin-top: 40px;
+        }
+
+        .verdict-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        .verdict-col {
+            padding: 20px;
+            border-radius: 4px;
+        }
+
+        .verdict-col.helps { background: rgba(30, 126, 52, 0.04); border-top: 3px solid var(--positive-color); }
+        .verdict-col.harms { background: rgba(189, 33, 48, 0.04); border-top: 3px solid var(--negative-color); }
+
+        /* Animations */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            header { padding-top: 15vh; }
+            .content-display { padding: 20px; }
+            table, thead, tbody, th, td, tr { display: block; }
+            thead tr { position: absolute; top: -9999px; left: -9999px; }
+            tr { border: 1px solid var(--border-color); margin-bottom: 10px; }
+            td { border: none; border-bottom: 1px solid #eee; position: relative; padding-left: 50%; }
+            td:before { position: absolute; top: 12px; left: 12px; width: 45%; padding-right: 10px; white-space: nowrap; font-weight: 600; }
+            td:nth-of-type(1):before { content: "Finding/Metric"; }
+            td:nth-of-type(2):before { content: "Source/Detail"; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Header matching image theme -->
+    <header id="hero">
+        <div class="brand">Synkentros</div>
+        <h1>IS AI REALLY NEEDED?</h1>
+        <div class="scroll-indicator" onclick="document.getElementById('explore').scrollIntoView({behavior: 'smooth'})">Explore the Evidence ▼</div>
+    </header>
+
+    <main id="explore">
+        <p class="intro-text">
+            Everyone has an opinion on AI. This report explores what actually happens when researchers test AI in real settings: hospitals, schools, offices, and courtrooms.
+        </p>
+
+        <!-- Interactive Control Panel -->
+        <nav class="dashboard-nav">
+            <div class="nav-card active" onclick="switchSection('helps', this)">
+                <h3>1. Where AI Helps</h3>
+            </div>
+            <div class="nav-card" onclick="switchSection('shakier', this)">
+                <h3>2. Where It Gets Shakier</h3>
+            </div>
+            <div class="nav-card" onclick="switchSection('costs', this)">
+                <h3>3. The Hidden Costs</h3>
+            </div>
+            <div class="nav-card" onclick="switchSection('opinions', this)">
+                <h3>4. Public Sentiment</h3>
+            </div>
+        </nav>
+
+        <!-- Dynamic Content Window -->
+        <div class="content-display">
+            
+            <!-- SECTION 1: HELPS -->
+            <div id="helps" class="section-panel active">
+                <h2>Where AI Clearly Helps</h2>
+                <p>AI performs exceptionally well when trained hard on a single, narrow job rather than serving as a general chatbot.</p>
+                
+                <h4>Science and Medicine</h4>
+                <ul>
+                    <li><strong>Protein Shapes:</strong> AlphaFold predicted 3D shapes for 200 million proteins, earning its creators the 2024 Nobel Prize in Chemistry. Used by 3+ million scientists.</li>
+                    <li><strong>New Medicine & Materials:</strong> Isomorphic Labs aims for clinical cancer trials by late 2026. GNoME discovered 2.2 million new crystal structures.</li>
+                    <li><strong>Reading Scans:</strong> AI hit 96% accuracy for diabetic eye disease, beating human specialists by over 10 points.</li>
+                </ul>
+
+                <h4>Teaching & Workplace</h4>
+                <ul>
+                    <li><strong>Education:</strong> Harvard and UK trials showed AI tutors accelerated learning. UK students were 5.5 percentage points more likely to solve math problems correctly.</li>
+                    <li><strong>Everyday Tasks:</strong> 91% of businesses now use AI, saving workers an average of 2.2 hours per week.</li>
+                </ul>
+            </div>
+
+            <!-- SECTION 2: SHAKIER -->
+            <div id="shakier" class="section-panel">
+                <h2>Where the Story Gets Shakier</h2>
+                <p>AI saves time on individual tasks, but rarely transforms a whole enterprise because human review remains mandatory.</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Finding</th>
+                            <th>Source</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>89–95% of 6,000 executives saw no measurable effect on profit or jobs over 3 years.</td>
+                            <td>National Bureau of Economic Research</td>
+                        </tr>
+                        <tr>
+                            <td>Only 1 in 10 employees say AI has changed how work actually gets done.</td>
+                            <td>Microsoft 2026 Work Trend Index</td>
+                        </tr>
+                        <tr>
+                            <td>Workers spend ~6.4 hours a week fixing and cleaning up low-quality "workslop".</td>
+                            <td>Glean Work AI Institute / Stanford</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Cognitive Risks & Hallucinations</h4>
+                <ul>
+                    <li><strong>Medical Advice:</strong> Chatbots were wrong 48% of the time on consumer health questions.</li>
+                    <li><strong>Hallucinations:</strong> Error rates climb to 20–65% on complex medical/legal summaries. Over 1,450 court cases have involved fake AI citations.</li>
+                    <li><strong>Cognitive Debt:</strong> An MIT study noted weaker brain activity and lower retention in students relying heavily on generative AI. Assisted math practice improved test scores during practice by 48% but led to a 17% drop on unassisted exams.</li>
+                </ul>
+            </div>
+
+            <!-- SECTION 3: COSTS -->
+            <div id="costs" class="section-panel">
+                <h2>The Costs Nobody Puts on the Invoice</h2>
+                
+                <h4>Employment Impact</h4>
+                <ul>
+                    <li>The World Economic Forum projects 92 million jobs displaced globally by 2030, but 170 million new ones created (a net gain of 78 million).</li>
+                    <li>However, entry-level creation is stalling: software developer hiring for ages 22–25 dropped roughly 20% since late 2022.</li>
+                </ul>
+
+                <h4>Physical Resources & Infrastructure</h4>
+                <ul>
+                    <li><strong>Electricity:</strong> Data centers are on track to use 3% of global electricity by 2030.</li>
+                    <li><strong>Water footprint:</strong> Generating a single 100-word email via GPT-4 consumes roughly 1.5 liters of water for cooling server architecture.</li>
+                    <li>In Texas, projections show data center cooling could lower the state's largest reservoir by over 16 feet in a single year by 2030.</li>
+                </ul>
+            </div>
+
+            <!-- SECTION 4: OPINIONS -->
+            <div id="opinions" class="section-panel">
+                <h2>What People Actually Think</h2>
+                <p>Global views are split cleanly between mature markets and rapidly developing economic sectors.</p>
+                
+                <div class="toggle-container">
+                    <button class="toggle-btn active" onclick="togglePerspective('developed', this)">Developed Economies</button>
+                    <button class="toggle-btn" onclick="togglePerspective('emerging', this)">Emerging Economies</button>
+                </div>
+
+                <div id="developed" class="metric-view active">
+                    <blockquote>
+                        "In richer countries, worry usually wins. In the US, half of adults say they're more concerned than excited about AI in daily life, and only 10% say the opposite." 
+                        <br><small>— Pew Research Center</small>
+                    </blockquote>
+                </div>
+
+                <div id="emerging" class="metric-view">
+                    <blockquote>
+                        "In faster-growing economies—such as Nigeria, India, Indonesia, Egypt, and the UAE—the mood flips. Over 60–80% say they trust AI and expect it to improve their lives."
+                        <br><small>— Ipsos Global Framework</small>
+                    </blockquote>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Static Definitive Verdict Box -->
+        <div class="verdict-box">
+            <h2>The Honest Verdict</h2>
+            <p>AI is a practical tool, not an absolute solution or a complete gimmick. Its value relies completely on human collaboration.</p>
+            
+            <div class="verdict-grid">
+                <div class="verdict-col helps">
+                    <h4>It works well when:</h4>
+                    <p>Tasks are distinct with definitive outcomes, data is validated by experts before use, and it is treated as a baseline draft rather than a replacement for thinking.</p>
+                </div>
+                <div class="verdict-col harms">
+                    <h4>It causes harm when:</h4>
+                    <p>It is trusted implicitly for critical diagnostics, deployed blindly without systems engineering, or utilized to outsource essential cognitive skills.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function switchSection(sectionId, element) {
+            // Update Navigation state
+            document.querySelectorAll('.nav-card').forEach(card => card.classList.remove('active'));
+            element.classList.add('active');
+
+            // Update content display panel
+            document.querySelectorAll('.section-panel').forEach(panel => panel.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function togglePerspective(viewId, element) {
+            document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+
+            document.querySelectorAll('.metric-view').forEach(view => view.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
